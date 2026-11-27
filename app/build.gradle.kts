@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.receiptvault"
+        applicationId = "io.github.Panos994.receiptvault"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -40,4 +40,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
 }
