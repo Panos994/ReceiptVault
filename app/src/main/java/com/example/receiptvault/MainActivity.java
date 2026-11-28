@@ -20,5 +20,20 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        //test
+        new Thread(() -> {
+            Receipt r = new Receipt();
+            r.storeName = "Test Store";
+            r.amountCents = 1999;
+            r.category = "Electronics";
+            r.purchaseDate = System.currentTimeMillis();
+            r.warrantyMonths = 24;
+
+            ReceiptDao dao = AppDatabase.get(this).receiptDao();
+            dao.insert(r);
+
+            int count = dao.getAll().size();
+            android.util.Log.d("ReceiptVault", "Receipts in DB: " + count);
+        }).start();
     }
 }
