@@ -1,0 +1,74 @@
+package com.example.receiptvault.Adapter;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.receiptvault.R;
+import com.example.receiptvault.Receipt;
+
+import java.text.DateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Objects;
+
+public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptViewHolder> {
+
+    private static final DiffUtil.ItemCallback<Receipt> DIFF = new DiffUtil.ItemCallback<Receipt>() {
+        @Override
+        public boolean areItemsTheSame(@NonNull Receipt a, @NonNull Receipt b) {
+            return a.id == b.id;
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull Receipt a, @NonNull Receipt b) {
+            return Objects.equals(a.storeName, b.storeName)
+                    && a.amountCents == b.amountCents
+                    && Objects.equals(a.category, b.category)
+                    && a.purchaseDate == b.purchaseDate;
+        }
+    };
+
+    public ReceiptAdapter() {
+        super(DIFF);
+    }
+
+    @NonNull
+    @Override
+    public ReceiptViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_receipt, parent, false);
+        return new ReceiptViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ReceiptViewHolder holder, int position) {
+        holder.bind(getItem(position));
+    }
+
+    static class ReceiptViewHolder extends RecyclerView.ViewHolder {
+        private final TextView txtStore;
+        private final TextView txtMeta;
+        private final TextView txtAmount;
+
+        ReceiptViewHolder(@NonNull View itemView) {
+            super(itemView);
+            txtStore = itemView.findViewById(R.id.txtStore);
+            txtMeta = itemView.findViewById(R.id.txtMeta);
+            txtAmount = itemView.findViewById(R.id.txtAmount);
+        }
+
+        void bind(Receipt r) {
+            txtStore.setText(r.storeName);
+            txtMeta.setText(r.category + " · "
+                    + DateFormat.getDateInstance().format(new Date(r.purchaseDate)));
+            txtAmount.setText(String.format(Locale.getDefault(), "%.2f €", r.amountCents / 100.0));
+        }
+    }
+}

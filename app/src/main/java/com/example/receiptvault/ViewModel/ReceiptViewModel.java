@@ -1,0 +1,41 @@
+package com.example.receiptvault.ViewModel;
+
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+
+import com.example.receiptvault.AppDatabase;
+import com.example.receiptvault.Receipt;
+import com.example.receiptvault.ReceiptDao;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class ReceiptViewModel extends AndroidViewModel {
+
+    private final ReceiptDao dao;
+    private final LiveData<List<Receipt>> receipts;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public ReceiptViewModel(@NonNull Application application) {
+        super(application);
+        dao = AppDatabase.get(application).receiptDao();
+        receipts = dao.observeAll();
+    }
+
+    public LiveData<List<Receipt>> getReceipts() {
+        return receipts;
+    }
+
+    public void insert(Receipt receipt) {
+        executor.execute(() -> dao.insert(receipt));
+    }
+
+    @Override
+    protected void onCleared() {
+        executor.shutdown();
+    }
+}

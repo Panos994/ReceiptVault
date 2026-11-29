@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
+import androidx.lifecycle.LiveData;
 
 import java.util.List;
 
@@ -25,4 +26,7 @@ public interface ReceiptDao {
 
     @Query("SELECT category, SUM(amountCents) AS total FROM receipts GROUP BY category")
     List<CategoryTotal> totalsByCategory();
+
+    @Query("SELECT * FROM receipts ORDER BY purchaseDate DESC")
+    LiveData<List<Receipt>> observeAll();
 }
