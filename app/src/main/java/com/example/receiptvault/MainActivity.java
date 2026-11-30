@@ -1,5 +1,6 @@
 package com.example.receiptvault;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,8 +11,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.receiptvault.Adapter.ReceiptAdapter;
-import com.example.receiptvault.ViewModel.ReceiptViewModel;
+import com.example.receiptvault.adapter.ReceiptAdapter;
+import com.example.receiptvault.viewmodel.ReceiptViewModel;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class MainActivity extends AppCompatActivity {
@@ -35,14 +36,7 @@ public class MainActivity extends AppCompatActivity {
         viewModel.getReceipts().observe(this, adapter::submitList);
 
         FloatingActionButton fab = findViewById(R.id.fabAdd);
-        fab.setOnClickListener(v -> {
-            Receipt r = new Receipt();
-            r.storeName = "Test Store";
-            r.amountCents = 500 + new java.util.Random().nextInt(20000);
-            r.category = "Electronics";
-            r.purchaseDate = System.currentTimeMillis();
-            r.warrantyMonths = 24;
-            viewModel.insert(r);
-        });
+        fab.setOnClickListener(v ->
+                startActivity(new Intent(this, AddReceiptActivity.class)));
     }
 }

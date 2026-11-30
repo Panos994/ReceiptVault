@@ -1,4 +1,4 @@
-package com.example.receiptvault.Adapter;
+package com.example.receiptvault.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;

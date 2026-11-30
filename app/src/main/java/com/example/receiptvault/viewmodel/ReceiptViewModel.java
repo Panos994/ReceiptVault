@@ -1,4 +1,4 @@
-package com.example.receiptvault.ViewModel;
+package com.example.receiptvault.viewmodel;
 
 import android.app.Application;
 
