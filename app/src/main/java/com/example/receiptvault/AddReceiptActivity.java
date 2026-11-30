@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,7 +34,13 @@ public class AddReceiptActivity extends AppCompatActivity {
     private TextInputEditText etStore, etAmount, etDate, etWarranty;
     private AutoCompleteTextView actCategory;
     private ReceiptViewModel viewModel;
+    private static final String KEY_DATE = "purchaseDate";
 
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putLong(KEY_DATE, purchaseDate);
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,7 +65,9 @@ public class AddReceiptActivity extends AppCompatActivity {
 
         actCategory.setAdapter(new ArrayAdapter<>(
                 this, android.R.layout.simple_list_item_1, CATEGORIES));
-
+        if (savedInstanceState != null) {
+            purchaseDate = savedInstanceState.getLong(KEY_DATE, purchaseDate);
+        }
         showDate();
         etDate.setOnClickListener(v -> openDatePicker());
 
