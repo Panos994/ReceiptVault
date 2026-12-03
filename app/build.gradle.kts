@@ -42,4 +42,5 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
+    implementation(libs.glide)
 }

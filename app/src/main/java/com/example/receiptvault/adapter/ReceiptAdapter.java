@@ -3,6 +3,7 @@ package com.example.receiptvault.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -10,8 +11,10 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.receiptvault.R;
 import com.example.receiptvault.Receipt;
+import com.example.receiptvault.ReceiptImages;
 
 import java.text.DateFormat;
 import java.util.Date;
@@ -31,7 +34,8 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
             return Objects.equals(a.storeName, b.storeName)
                     && a.amountCents == b.amountCents
                     && Objects.equals(a.category, b.category)
-                    && a.purchaseDate == b.purchaseDate;
+                    && a.purchaseDate == b.purchaseDate
+                    && Objects.equals(a.imagePath, b.imagePath);
         }
     };
 
@@ -57,11 +61,14 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
         private final TextView txtMeta;
         private final TextView txtAmount;
 
+        private final ImageView imgThumb;
+
         ReceiptViewHolder(@NonNull View itemView) {
             super(itemView);
             txtStore = itemView.findViewById(R.id.txtStore);
             txtMeta = itemView.findViewById(R.id.txtMeta);
             txtAmount = itemView.findViewById(R.id.txtAmount);
+            imgThumb = itemView.findViewById(R.id.imgThumb);
         }
 
         void bind(Receipt r) {
@@ -69,6 +76,16 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
             txtMeta.setText(r.category + " · "
                     + DateFormat.getDateInstance().format(new Date(r.purchaseDate)));
             txtAmount.setText(String.format(Locale.getDefault(), "%.2f €", r.amountCents / 100.0));
+            if (r.imagePath != null) {
+                Glide.with(imgThumb)
+                        .load(ReceiptImages.file(imgThumb.getContext(), r.imagePath))
+                        .centerCrop()
+                        .into(imgThumb);
+            } else {
+                Glide.with(imgThumb).clear(imgThumb);
+                imgThumb.setImageResource(android.R.drawable.ic_menu_camera);
+            }
+
         }
     }
 }

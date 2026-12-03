@@ -1,23 +1,35 @@
 package com.example.receiptvault;
 
+import android.content.ActivityNotFoundException;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
+import android.widget.ImageView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import com.example.receiptvault.viewmodel.ReceiptViewModel;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.io.File;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
@@ -36,18 +48,38 @@ public class AddReceiptActivity extends AppCompatActivity {
     private ReceiptViewModel viewModel;
     private static final String KEY_DATE = "purchaseDate";
 
+    private static final String KEY_PHOTO = "photoName";
+    private static final String KEY_PENDING = "pendingPhoto";
+
+    private String photoName;      // επιβεβαιωμένη φωτογραφία (όνομα αρχείου)
+    private String pendingPhoto;   // φωτογραφία που βγαίνει αυτή τη στιγμή
+    private boolean saved = false;
+
+    private ImageView imgReceipt;
+    private MaterialButton btnPhoto;
+    private ActivityResultLauncher<Uri> takePicture;
+
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putLong(KEY_DATE, purchaseDate);
+        outState.putString(KEY_PHOTO, photoName);
+        outState.putString(KEY_PENDING, pendingPhoto);
     }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_add_receipt);
+        Fragment existing = getSupportFragmentManager().findFragmentByTag("datePicker");
+        if (existing instanceof MaterialDatePicker) {
+            @SuppressWarnings("unchecked")
+            MaterialDatePicker<Long> p = (MaterialDatePicker<Long>) existing;
+            p.addOnPositiveButtonClickListener(dateListener);
+        }
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.addRoot), (v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
@@ -67,12 +99,22 @@ public class AddReceiptActivity extends AppCompatActivity {
                 this, android.R.layout.simple_list_item_1, CATEGORIES));
         if (savedInstanceState != null) {
             purchaseDate = savedInstanceState.getLong(KEY_DATE, purchaseDate);
+            photoName = savedInstanceState.getString(KEY_PHOTO);
+            pendingPhoto = savedInstanceState.getString(KEY_PENDING);
         }
         showDate();
         etDate.setOnClickListener(v -> openDatePicker());
 
         MaterialButton btnSave = findViewById(R.id.btnSave);
         btnSave.setOnClickListener(v -> save());
+
+        imgReceipt = findViewById(R.id.imgReceipt);
+        btnPhoto = findViewById(R.id.btnPhoto);
+
+        takePicture = registerForActivityResult(
+                new ActivityResultContracts.TakePicture(), this::onPhotoResult);
+        btnPhoto.setOnClickListener(v -> launchCamera());
+        showPhoto();
     }
 
     private void showDate() {
@@ -84,10 +126,11 @@ public class AddReceiptActivity extends AppCompatActivity {
                 .setTitleText("Purchase date")
                 .setSelection(purchaseDate)
                 .build();
-        picker.addOnPositiveButtonClickListener(selection -> {
-            purchaseDate = selection;
-            showDate();
-        });
+//        picker.addOnPositiveButtonClickListener(selection -> {
+//            purchaseDate = selection;
+//            showDate();
+//        });
+        picker.addOnPositiveButtonClickListener(dateListener);
         picker.show(getSupportFragmentManager(), "datePicker");
     }
 
@@ -132,6 +175,8 @@ public class AddReceiptActivity extends AppCompatActivity {
         r.purchaseDate = purchaseDate;
         r.warrantyMonths = Math.max(0, warranty);
 
+        r.imagePath = photoName;
+        saved = true;
         viewModel.insert(r);
         finish();
     }
@@ -148,6 +193,57 @@ public class AddReceiptActivity extends AppCompatActivity {
                     .longValueExact();
         } catch (NumberFormatException | ArithmeticException e) {
             return -1;
+        }
+    }
+    private final MaterialPickerOnPositiveButtonClickListener<Long> dateListener = selection -> {
+        purchaseDate = selection;
+        showDate();
+    };
+
+
+    private void launchCamera() {
+        pendingPhoto = "receipt_" + System.currentTimeMillis() + ".jpg";
+        File file = ReceiptImages.file(this, pendingPhoto);
+        Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", file);
+        try {
+            takePicture.launch(uri);
+        } catch (ActivityNotFoundException e) {
+            pendingPhoto = null;
+            Toast.makeText(this, "No camera app found", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void onPhotoResult(boolean success) {
+        if (success && pendingPhoto != null) {
+            ReceiptImages.delete(this, photoName);   // αντικατάσταση παλιάς φωτογραφίας
+            photoName = pendingPhoto;
+        } else {
+            ReceiptImages.delete(this, pendingPhoto); // ακύρωση: καθάρισε το κενό αρχείο
+        }
+        pendingPhoto = null;
+        showPhoto();
+    }
+
+    private void showPhoto() {
+        if (photoName == null) {
+            imgReceipt.setVisibility(View.GONE);
+            btnPhoto.setText(R.string.take_photo);
+            return;
+        }
+        imgReceipt.setVisibility(View.VISIBLE);
+        btnPhoto.setText(R.string.retake_photo);
+        Glide.with(this)
+                .load(ReceiptImages.file(this, photoName))
+                .centerCrop()
+                .into(imgReceipt);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (isFinishing() && !saved) {
+            ReceiptImages.delete(this, photoName);
+            ReceiptImages.delete(this, pendingPhoto);
         }
     }
 }
