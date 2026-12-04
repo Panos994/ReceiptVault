@@ -40,7 +40,8 @@ public class AddReceiptActivity extends AppCompatActivity {
     private static final String[] CATEGORIES =
             {"Electronics", "Home", "Clothing", "Food", "Other"};
 
-    private long purchaseDate = System.currentTimeMillis();
+
+    private long purchaseDate = WarrantyUtils.todayUtcMillis();
 
     private TextInputLayout layoutStore, layoutAmount, layoutCategory;
     private TextInputEditText etStore, etAmount, etDate, etWarranty;
@@ -58,6 +59,8 @@ public class AddReceiptActivity extends AppCompatActivity {
     private ImageView imgReceipt;
     private MaterialButton btnPhoto;
     private ActivityResultLauncher<Uri> takePicture;
+
+
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -118,7 +121,7 @@ public class AddReceiptActivity extends AppCompatActivity {
     }
 
     private void showDate() {
-        etDate.setText(DateFormat.getDateInstance().format(new Date(purchaseDate)));
+        etDate.setText(WarrantyUtils.formatDate(purchaseDate));
     }
 
     private void openDatePicker() {

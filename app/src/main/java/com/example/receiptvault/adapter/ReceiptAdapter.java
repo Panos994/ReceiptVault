@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.example.receiptvault.R;
 import com.example.receiptvault.Receipt;
 import com.example.receiptvault.ReceiptImages;
+import com.example.receiptvault.WarrantyUtils;
 
 import java.text.DateFormat;
 import java.util.Date;
@@ -22,7 +23,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptViewHolder> {
-
+    private final OnReceiptClick listener;
     private static final DiffUtil.ItemCallback<Receipt> DIFF = new DiffUtil.ItemCallback<Receipt>() {
         @Override
         public boolean areItemsTheSame(@NonNull Receipt a, @NonNull Receipt b) {
@@ -39,8 +40,9 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
         }
     };
 
-    public ReceiptAdapter() {
+    public ReceiptAdapter(OnReceiptClick listener) {
         super(DIFF);
+        this.listener = listener;
     }
 
     @NonNull
@@ -53,7 +55,9 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
 
     @Override
     public void onBindViewHolder(@NonNull ReceiptViewHolder holder, int position) {
-        holder.bind(getItem(position));
+        Receipt receipt = getItem(position);
+        holder.bind(receipt);
+        holder.itemView.setOnClickListener(v -> listener.onClick(receipt));
     }
 
     static class ReceiptViewHolder extends RecyclerView.ViewHolder {
@@ -73,8 +77,7 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
 
         void bind(Receipt r) {
             txtStore.setText(r.storeName);
-            txtMeta.setText(r.category + " · "
-                    + DateFormat.getDateInstance().format(new Date(r.purchaseDate)));
+            txtMeta.setText(r.category + " · " + WarrantyUtils.formatDate(r.purchaseDate));
             txtAmount.setText(String.format(Locale.getDefault(), "%.2f €", r.amountCents / 100.0));
             if (r.imagePath != null) {
                 Glide.with(imgThumb)
@@ -88,4 +91,9 @@ public class ReceiptAdapter extends ListAdapter<Receipt, ReceiptAdapter.ReceiptV
 
         }
     }
+
+
+
+
+
 }

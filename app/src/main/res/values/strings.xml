@@ -3,4 +3,15 @@
     <string name="take_photo">Take photo</string>
     <string name="retake_photo">Retake photo</string>
     <string name="receipt_photo">Receipt photo</string>
+
+    <string name="purchased_on">Purchased on %1$s</string>
+    <string name="no_warranty">No warranty</string>
+    <string name="warranty_until">Warranty until %1$s (%2$d day(s) left)</string>
+    <string name="warranty_expired">Warranty expired on %1$s</string>
+    <string name="share">Share</string>
+    <string name="share_receipt">Share receipt</string>
+    <string name="delete">Delete</string>
+    <string name="delete_receipt_title">Delete receipt?</string>
+    <string name="delete_receipt_message">The receipt and its photo will be permanently removed.</string>
+    <string name="no_viewer">No app found to open the photo</string>
 </resources>

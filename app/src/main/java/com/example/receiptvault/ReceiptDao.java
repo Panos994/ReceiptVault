@@ -29,4 +29,6 @@ public interface ReceiptDao {
 
     @Query("SELECT * FROM receipts ORDER BY purchaseDate DESC")
     LiveData<List<Receipt>> observeAll();
+    @Query("SELECT * FROM receipts WHERE id = :id")
+    LiveData<Receipt> observeById(long id);
 }

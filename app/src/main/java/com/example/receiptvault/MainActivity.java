@@ -29,7 +29,11 @@ public class MainActivity extends AppCompatActivity {
         });
 
         RecyclerView recycler = findViewById(R.id.recyclerReceipts);
-        ReceiptAdapter adapter = new ReceiptAdapter();
+        ReceiptAdapter adapter = new ReceiptAdapter(receipt -> {
+            Intent intent = new Intent(this, ReceiptDetailActivity.class);
+            intent.putExtra(ReceiptDetailActivity.EXTRA_ID, receipt.id);
+            startActivity(intent);
+        });
         recycler.setAdapter(adapter);
 
         ReceiptViewModel viewModel = new ViewModelProvider(this).get(ReceiptViewModel.class);

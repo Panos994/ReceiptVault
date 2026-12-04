@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import com.example.receiptvault.AppDatabase;
 import com.example.receiptvault.Receipt;
 import com.example.receiptvault.ReceiptDao;
+import com.example.receiptvault.ReceiptImages;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -37,5 +38,17 @@ public class ReceiptViewModel extends AndroidViewModel {
     @Override
     protected void onCleared() {
         executor.shutdown();
+    }
+
+    public LiveData<Receipt> getReceipt(long id) {
+        return dao.observeById(id);
+    }
+
+    public void delete(Receipt receipt) {
+        Application app = getApplication();
+        executor.execute(() -> {
+            dao.delete(receipt);
+            ReceiptImages.delete(app, receipt.imagePath);
+        });
     }
 }
