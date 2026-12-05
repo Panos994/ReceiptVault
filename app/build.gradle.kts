@@ -43,4 +43,5 @@ dependencies {
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
     implementation(libs.glide)
+    implementation(libs.work.runtime)
 }

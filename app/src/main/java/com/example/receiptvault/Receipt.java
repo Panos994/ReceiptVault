@@ -1,5 +1,6 @@
 package com.example.receiptvault;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -16,5 +17,8 @@ public class Receipt {
     public int warrantyMonths;
     public String imagePath;
     public String notes;
+
+    @ColumnInfo(defaultValue = "0")
+    public boolean reminderSent;
 
 }

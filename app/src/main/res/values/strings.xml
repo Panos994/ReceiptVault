@@ -14,4 +14,6 @@
     <string name="delete_receipt_title">Delete receipt?</string>
     <string name="delete_receipt_message">The receipt and its photo will be permanently removed.</string>
     <string name="no_viewer">No app found to open the photo</string>
+    <string name="channel_warranty_name">Warranty reminders</string>
+    <string name="channel_warranty_desc">Notifies you shortly before a warranty expires</string>
 </resources>

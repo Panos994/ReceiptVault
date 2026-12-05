@@ -31,4 +31,10 @@ public interface ReceiptDao {
     LiveData<List<Receipt>> observeAll();
     @Query("SELECT * FROM receipts WHERE id = :id")
     LiveData<Receipt> observeById(long id);
+
+    @Query("SELECT * FROM receipts WHERE reminderSent = 0 AND warrantyMonths > 0")
+    List<Receipt> getPendingReminders();
+
+    @Query("UPDATE receipts SET reminderSent = 1 WHERE id = :id")
+    void markReminderSent(long id);
 }
