@@ -19,3 +19,7 @@ keystore.properties
 build/
 *.apk
 *.aab
+# Per-developer IDE state
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/misc.xml

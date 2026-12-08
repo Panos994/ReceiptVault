@@ -1,0 +1,63 @@
+<resources>
+    <string name="take_photo">Λήψη φωτογραφίας</string>
+    <string name="retake_photo">Νέα φωτογραφία</string>
+    <string name="receipt_photo">Φωτογραφία απόδειξης</string>
+
+    <!-- Add receipt -->
+    <string name="add_receipt">Προσθήκη απόδειξης</string>
+    <string name="hint_store">Κατάστημα</string>
+    <string name="hint_amount">Ποσό (€)</string>
+    <string name="hint_category">Κατηγορία</string>
+    <string name="hint_purchase_date">Ημερομηνία αγοράς</string>
+    <string name="hint_warranty">Εγγύηση (μήνες, 0 = καμία)</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="error_store">Συμπλήρωσε το κατάστημα</string>
+    <string name="error_amount">Συμπλήρωσε έγκυρο ποσό</string>
+    <string name="error_category">Επίλεξε κατηγορία</string>
+    <string name="no_camera">Δεν βρέθηκε εφαρμογή κάμερας</string>
+
+    <!-- Categories -->
+    <string name="cat_electronics">Ηλεκτρονικά</string>
+    <string name="cat_home">Σπίτι</string>
+    <string name="cat_clothing">Ρούχα</string>
+    <string name="cat_food">Τρόφιμα</string>
+    <string name="cat_other">Άλλο</string>
+
+    <!-- Detail -->
+    <string name="purchased_on">Αγορά στις %1$s</string>
+    <string name="no_warranty">Χωρίς εγγύηση</string>
+    <string name="warranty_until">Εγγύηση έως %1$s (%2$s)</string>
+    <plurals name="days_left">
+        <item quantity="one">απομένει %d ημέρα</item>
+        <item quantity="other">απομένουν %d ημέρες</item>
+    </plurals>
+    <string name="warranty_expired">Η εγγύηση έληξε στις %1$s</string>
+    <string name="share">Κοινοποίηση</string>
+    <string name="share_receipt">Κοινοποίηση απόδειξης</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="delete_receipt_title">Διαγραφή απόδειξης;</string>
+    <string name="delete_receipt_message">Η απόδειξη και η φωτογραφία της θα διαγραφούν οριστικά.</string>
+    <string name="no_viewer">Δεν βρέθηκε εφαρμογή για άνοιγμα της φωτογραφίας</string>
+
+    <!-- Notifications -->
+    <string name="channel_warranty_name">Υπενθυμίσεις εγγύησης</string>
+    <string name="channel_warranty_desc">Σε ειδοποιεί λίγο πριν λήξει μια εγγύηση</string>
+
+    <!-- Export / import -->
+    <string name="export_backup">Εξαγωγή αντιγράφου</string>
+    <string name="import_backup">Εισαγωγή αντιγράφου</string>
+    <plurals name="export_done">
+        <item quantity="one">Εξήχθη %d απόδειξη</item>
+        <item quantity="other">Εξήχθησαν %d αποδείξεις</item>
+    </plurals>
+    <string name="export_failed">Η εξαγωγή απέτυχε</string>
+    <plurals name="import_done">
+        <item quantity="one">Εισήχθη %d απόδειξη</item>
+        <item quantity="other">Εισήχθησαν %d αποδείξεις</item>
+    </plurals>
+    <plurals name="import_skipped">
+        <item quantity="one">παραλείφθηκε %d διπλότυπη</item>
+        <item quantity="other">παραλείφθηκαν %d διπλότυπες</item>
+    </plurals>
+    <string name="import_failed">Η εισαγωγή απέτυχε: μη έγκυρο αρχείο ReceiptVault</string>
+</resources>

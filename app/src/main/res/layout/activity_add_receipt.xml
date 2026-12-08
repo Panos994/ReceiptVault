@@ -17,7 +17,7 @@
             style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Store">
+            android:hint="@string/hint_store">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etStore"
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Amount (€)">
+            android:hint="@string/hint_amount">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etAmount"
@@ -47,7 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Category">
+            android:hint="@string/hint_category">
 
             <AutoCompleteTextView
                 android:id="@+id/actCategory"
@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Purchase date">
+            android:hint="@string/hint_purchase_date">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDate"
@@ -78,7 +78,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Warranty (months, 0 = none)">
+            android:hint="@string/hint_warranty">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etWarranty"
@@ -110,6 +110,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Save" />
+            android:text="@string/save" />
     </LinearLayout>
 </ScrollView>

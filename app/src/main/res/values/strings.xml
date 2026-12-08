@@ -1,12 +1,37 @@
 <resources>
-    <string name="app_name">ReceiptVault</string>
+    <string name="app_name" translatable="false">ReceiptVault</string>
     <string name="take_photo">Take photo</string>
     <string name="retake_photo">Retake photo</string>
     <string name="receipt_photo">Receipt photo</string>
 
+    <!-- Add receipt -->
+    <string name="add_receipt">Add receipt</string>
+    <string name="hint_store">Store</string>
+    <string name="hint_amount">Amount (€)</string>
+    <string name="hint_category">Category</string>
+    <string name="hint_purchase_date">Purchase date</string>
+    <string name="hint_warranty">Warranty (months, 0 = none)</string>
+    <string name="save">Save</string>
+    <string name="error_store">Enter the store name</string>
+    <string name="error_amount">Enter a valid amount</string>
+    <string name="error_category">Choose a category</string>
+    <string name="no_camera">No camera app found</string>
+
+    <!-- Categories (stored in the database by their English key) -->
+    <string name="cat_electronics">Electronics</string>
+    <string name="cat_home">Home</string>
+    <string name="cat_clothing">Clothing</string>
+    <string name="cat_food">Food</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Detail -->
     <string name="purchased_on">Purchased on %1$s</string>
     <string name="no_warranty">No warranty</string>
-    <string name="warranty_until">Warranty until %1$s (%2$d day(s) left)</string>
+    <string name="warranty_until">Warranty until %1$s (%2$s)</string>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
     <string name="warranty_expired">Warranty expired on %1$s</string>
     <string name="share">Share</string>
     <string name="share_receipt">Share receipt</string>
@@ -14,6 +39,27 @@
     <string name="delete_receipt_title">Delete receipt?</string>
     <string name="delete_receipt_message">The receipt and its photo will be permanently removed.</string>
     <string name="no_viewer">No app found to open the photo</string>
+
+    <!-- Notifications -->
     <string name="channel_warranty_name">Warranty reminders</string>
     <string name="channel_warranty_desc">Notifies you shortly before a warranty expires</string>
+
+    <!-- Export / import -->
+    <string name="export_backup">Export backup</string>
+    <string name="import_backup">Import backup</string>
+    <plurals name="export_done">
+        <item quantity="one">Exported %d receipt</item>
+        <item quantity="other">Exported %d receipts</item>
+    </plurals>
+    <string name="export_failed">Export failed</string>
+    <plurals name="import_done">
+        <item quantity="one">Imported %d receipt</item>
+        <item quantity="other">Imported %d receipts</item>
+    </plurals>
+    <plurals name="import_skipped">
+        <item quantity="one">skipped %d duplicate</item>
+        <item quantity="other">skipped %d duplicates</item>
+    </plurals>
+    <string name="import_summary" translatable="false">%1$s, %2$s</string>
+    <string name="import_failed">Import failed: not a valid ReceiptVault backup</string>
 </resources>
